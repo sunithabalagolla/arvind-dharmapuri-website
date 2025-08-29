@@ -1,0 +1,273 @@
+/* ================= Navbar ================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  background-color: rgba(255, 153, 51, 0.7); /* Semi-transparent BJP orange */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 80px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  /* max-width: 1500px; */
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+.navbar-logo .logo-img {
+  width: 120px;
+  height: auto;
+}
+
+/* Search wrapper */
+.search-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Search button */
+/* ================= Standout Glassy Search Button ================= */
+/* Modern Floating Search Button */
+/* ================= Modern Large Search Button ================= */
+/* ================= Modern Large Search Button (Subtle Hover) ================= */
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 60px;
+  background: linear-gradient(135deg, #ff9933, #ff6600);
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: all 0.3s ease; /* faster and smoother */
+}
+
+.search-btn:hover {
+  /* background: linear-gradient(135deg, #ffb84d, #ff7a1a); */
+  /* transform: translateY(-1px);  */
+  color:black;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18); /* slightly stronger shadow */
+}
+
+.search-btn img.search-icon {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+}
+
+/* .search-btn span {
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover span {
+  letter-spacing: 0.5px;
+} */
+
+
+
+
+/* Right section */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.navbar-right .login-btn,
+.navbar-right .lang-btn,
+.navbar-right .menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Desktop links */
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* ================= Sidebar ================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 220px;
+  height: 100%;
+  background: rgba(255, 102, 0, 0.95);
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: slideIn 0.3s ease-in-out;
+  z-index: 1001;
+}
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+.sidebar .close-sidebar {
+  background: white;
+  border: none;
+  padding: 8px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* Sidebar animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ================= Search Popup ================= */
+.search-popup {
+position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* full screen height */
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 2000;
+  animation: slideDown 0.3s ease forwards;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto; /* scroll if content is tall */
+}
+
+/* Popup header */
+.search-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.search-popup-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+.search-popup-header .close-popup-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Popup input & submit */
+.search-popup-content {
+ display: flex;
+  gap: 10px;
+  width: 100%;           /* take full width */
+  max-width: 800px;      /* optional: max width on large screens */
+margin: 0 0 20px 0;    /* remove auto centering */
+  justify-content: flex-start; /* align to left */
+}
+.search-popup-content input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+}
+.search-popup-content .search-submit-btn {
+  background-color: rgba(255, 153, 51, 0.9);
+  border: none;
+  border-radius: 5px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-popup-content .search-submit-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Recent & Popular search */
+.search-history {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+.search-history .recent-search,
+.search-history .popular-search {
+  min-width: 150px;
+}
+.search-history h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #333;
+}
+.search-history ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.search-history li {
+  padding: 4px 0;
+  color: #555;
+  cursor: pointer;
+}
+.search-history li:hover {
+  text-decoration: underline;
+}
+
+/* Slide-down animation */
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  .navbar-search { display: none; }
+  .navbar-links { display: none; }
+  .menu-btn { display: block; }
+}
+@media (min-width: 769px) {
+  .menu-btn { display: none; }
+}
+
+/* Logo size adjustments */
+@media (min-width: 768px) {
+  .navbar-logo .logo-img { width: 150px; }
+}
+@media (min-width: 1200px) {
+  .navbar-logo .logo-img { width: 180px; }
+}
